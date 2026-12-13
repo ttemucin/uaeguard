@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uaeguard"
+dynamic = ["version"]
+description = "Detect and redact UAE personal data (Emirates ID, IBAN, phone, TRN) in Arabic, English and mixed text"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["arabic", "uae", "emirates-id", "pii", "redaction", "nlp", "llm", "guardrails", "presidio"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Arabic",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+authors = [{ name = "ttemucin" }]
+dependencies = []
+
+[project.optional-dependencies]
+presidio = ["presidio-analyzer>=2.2"]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/ttemucin/uaeguard"
+Issues = "https://github.com/ttemucin/uaeguard/issues"
+Changelog = "https://github.com/ttemucin/uaeguard/blob/main/CHANGELOG.md"
+
+[project.scripts]
+uaeguard = "uaeguard.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "uaeguard.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+uaeguard = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
