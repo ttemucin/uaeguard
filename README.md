@@ -5,7 +5,7 @@
 Detect and redact UAE personal data in Arabic, English and mixed text,
 before it reaches a language model, a log file or another country.
 
-- Pure Python, no dependencies, Python 3.9+
+- Pure Python, no dependencies, Python 3.10+
 - Checksum-validated: Emirates ID (Luhn), IBAN (mod-97), ID card
   machine-readable zone (ICAO 9303)
 - Understands Arabic-Indic digits (٠-٩), typographic dashes and
