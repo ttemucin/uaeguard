@@ -17,10 +17,8 @@ before it reaches a language model, a log file or another country.
 
 ## Install
 
-Not on PyPI yet. Install from GitHub:
-
 ```bash
-pip install git+https://github.com/ttemucin/uaeguard
+pip install uaeguard
 ```
 
 Or work on it locally:
@@ -125,7 +123,7 @@ uaeguard detect export.csv --json      # exit code 1 if anything was found
 ## Use with Presidio
 
 ```bash
-pip install "uaeguard[presidio] @ git+https://github.com/ttemucin/uaeguard"
+pip install "uaeguard[presidio]"
 ```
 
 ```python
